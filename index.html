@@ -219,19 +219,19 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
 #searchResults .rt{font-weight:900;color:#fff}
 #searchResults .rs{color:var(--mut);font-size:.95rem}
 .search-hit{outline:3px solid var(--gold)!important;outline-offset:3px}
+
+  /* Auditoria 23/12/2026: abertura título -> busca -> acesso rápido; audiobook em seção própria */
+  .topblock{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:0 0 16px}
+  .topblock h1{color:var(--gold2);font-size:clamp(1.6rem,6vw,2.3rem);margin:0 0 6px;line-height:1.15}
+  .topblock .sub{color:var(--mut);margin:0 0 14px}
+  .topblock .searchbox{margin:0 0 14px}
+  .audiobook-sec .audiobar{margin:10px 0}
+  .audiobook-sec .audiobtn{text-align:left}
+  .coverthumb{float:right;width:min(150px,34vw);height:auto;border-radius:14px;border:2px solid var(--gold);margin:0 0 10px 14px}
 </style>
 </head>
 <body>
-<div id="splash" role="dialog" aria-label="Tela inicial do guia">
-  <img class="coverimg" src="capa-guia-exames-saude-concurso-publico.svg" alt="Capa do Guia de Exames de Saúde para Concurso Público — Instrutor Almeida: um guia passo a passo para diminuir a probabilidade de reprovação">
-  <h1>Guia de Exames de Saúde para Concurso Público</h1>
-  <p class="sub"><strong style="color:#fff">Um guia passo a passo para diminuir a probabilidade de reprovação</strong><br>Antecipe os exames, entenda o que mais reprova em cada especialidade, monte o laudo perfeito e saiba recorrer se for considerado inapto.</p>
-  <div class="aviso-apto"><strong>⚠️ Aviso claro — sem promessa de “apto”:</strong> este guia <strong>não assegura</strong> que o médico ou a junta médica dará o resultado <strong>apto</strong>. Existe também o <strong>olhar do profissional</strong> que avalia você, os critérios do edital e o seu caso concreto. O que fazemos aqui é apontar as <strong>principais falhas</strong> que mais reprovam e ajudar você a fechar <strong>o maior número de brechas possível</strong> antes da inspeção — com antecedência, tratamento quando indicado e documentação correta.</div>
-  <div class="row"><button class="btn" id="startBtn" type="button">Abrir o guia</button></div>
-  <p class="sub" style="font-size:.92rem">Série Instrutor Almeida · Material educacional. Não substitui o edital do seu concurso, a avaliação do seu médico nem a orientação de um advogado.</p>
-</div>
-
-<header<header class="top"><div class="topin">
+<header class="top"><div class="topin">
   <div class="brand">
     <svg width="34" height="34" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 14 L168 36 V96 C168 140 138 168 100 186 C62 168 32 140 32 96 V36 Z" fill="#dcba7a"/><path d="M88 58 h24 v24 h24 v24 h-24 v24 H88 v-24 H64 V82 h24 Z" fill="#b01e26"/></svg>
     <span>Guia de Exames de Saúde para Concurso Público</span>
@@ -246,6 +246,11 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
 
 <main>
 
+<section class="topblock" aria-label="Busca e acesso rápido">
+  <img class="coverthumb" src="capa-guia-exames-saude-concurso-publico.svg" alt="Capa do Guia de Exames de Saúde para Concurso Público — Instrutor Almeida: um guia passo a passo para diminuir a probabilidade de reprovação">
+  <p class="kicker">Série Instrutor Almeida</p>
+  <h1>Guia de Exames de Saúde para Concurso Público</h1>
+  <p class="sub"><strong>Um guia passo a passo para diminuir a probabilidade de reprovação.</strong> Antecipe os exames, entenda o que mais reprova em cada especialidade, monte o laudo perfeito e saiba recorrer se for considerado inapto. Material educacional — não substitui o edital do seu concurso, a avaliação do seu médico nem a orientação de um advogado.</p>
 <div class="searchbox" role="search">
   <label for="guideSearch">🔎 Buscar neste guia</label>
   <div class="searchrow">
@@ -254,14 +259,7 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
   </div>
   <div id="searchResults" aria-live="polite"></div>
 </div>
-<div class="aviso-apto"><strong>⚠️ Aviso claro — sem promessa de “apto”:</strong> este guia <strong>não assegura</strong> que o médico ou a junta médica dará o resultado <strong>apto</strong>. Existe também o <strong>olhar do profissional</strong> que avalia você, os critérios do edital e o seu caso concreto. O que fazemos aqui é apontar as <strong>principais falhas</strong> que mais reprovam e ajudar você a fechar <strong>o maior número de brechas possível</strong> antes da inspeção — com antecedência, tratamento quando indicado e documentação correta.</div>
-<div class="panel on" id="panel-op">
-
-<section class="ch">
-  <p class="kicker">Consulta rápida · bater o olho e agir</p>
-  <h2>Operacional: prazos, validades e a regra de ouro</h2>
-  <p>Para quem já está no concurso e precisa decidir agora: o que fazer, em que ordem e com quanto tempo de antecedência. Os prazos abaixo são os que os editais costumam praticar — <strong>o seu edital manda</strong>: confira sempre o anexo da inspeção de saúde.</p>
-  <div class="quicknav">
+  <nav class="quicknav" aria-label="Acesso rápido">
     <a href="#situacoes">Minha situação</a>
     <a href="#check48">Checklist 48 horas</a>
     <a href="#inapto">Fui considerado inapto</a>
@@ -271,7 +269,17 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
     <a href="#especialistas">Qual médico procurar</a>
     <a href="#fases">Todas as fases</a>
     <a href="#entrevista">Entrevista com o médico</a>
-  </div>
+    <a href="#audiobook">🎧 Ouvir / Audiobook</a>
+  </nav>
+</section>
+<div class="aviso-apto"><strong>⚠️ Aviso claro — sem promessa de “apto”:</strong> este guia <strong>não assegura</strong> que o médico ou a junta médica dará o resultado <strong>apto</strong>. Existe também o <strong>olhar do profissional</strong> que avalia você, os critérios do edital e o seu caso concreto. O que fazemos aqui é apontar as <strong>principais falhas</strong> que mais reprovam e ajudar você a fechar <strong>o maior número de brechas possível</strong> antes da inspeção — com antecedência, tratamento quando indicado e documentação correta.</div>
+<div class="panel on" id="panel-op">
+
+<section class="ch">
+  <p class="kicker">Consulta rápida · bater o olho e agir</p>
+  <h2>Operacional: prazos, validades e a regra de ouro</h2>
+  <p>Para quem já está no concurso e precisa decidir agora: o que fazer, em que ordem e com quanto tempo de antecedência. Os prazos abaixo são os que os editais costumam praticar — <strong>o seu edital manda</strong>: confira sempre o anexo da inspeção de saúde.</p>
+  
   <div class="alert"><strong>Regra de ouro:</strong> quem descobre um problema na convocação tem dias; quem descobre estudando tem meses. A inspeção de saúde reprova muito mais por falta de tempo para tratar, corrigir e documentar do que por doença grave.</div>
   <h3 id="onde-achar">Onde achar quais exames serão cobrados</h3>
   <p>A lista não se adivinha: ela se encontra em documento oficial. Nesta ordem:</p>
@@ -458,8 +466,7 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
   <p class="kicker">Plano de emergência</p>
   <h2>Fui considerado inapto: as primeiras 48 horas</h2>
   <p>O prazo de recurso costuma ser de <strong>2 a 3 dias úteis</strong>. Não gaste o primeiro dia só lamentando: o relógio administrativo já está correndo.</p>
-  <figure><img src="capa-guia-exames-saude-concurso-publico.svg" alt="Infográfico: à esquerda, o laudo perfeito com nome, data, CRM e RQE destacados; à direita, a linha do tempo das primeiras 48 horas após o resultado inapto">
-  <figcaption><strong>Prancha:</strong> o que não pode faltar no laudo e a ordem de ação nas primeiras 48 horas.</figcaption></figure>
+  <p class="mut"><strong>Prancha:</strong> o que não pode faltar no laudo e a ordem de ação nas primeiras 48 horas.</p>
   <ol class="steps">
     <li><strong>Leia o resultado e o item de recursos do edital.</strong> Anote prazo exato, canal de protocolo e se cabe exame complementar novo ou só reanálise.</li>
     <li><strong>Exija o motivo por escrito.</strong> Requeira cópia integral do parecer/ata da junta, com o item do edital e a justificativa clínica. “Inapto” sozinho não fundamenta eliminação — use o modelo na aba Checklist e Modelos.</li>
@@ -604,8 +611,7 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
 <section class="ch">
   <p class="kicker">Módulo 2 · Raio-X das reprovações</p>
   <h2>2.1 Ortopedia e coluna — a campeã de reprovações</h2>
-  <figure><img src="capa-guia-exames-saude-concurso-publico.svg" alt="Infográfico com radiografia de escoliose e ângulo de Cobb, comparação entre pé normal, pé plano e pé cavo, e joelho valgo em X versus joelho varo">
-  <figcaption><strong>Prancha:</strong> como o ângulo de Cobb é medido e como pés e joelhos são comparados na inspeção.</figcaption></figure>
+  <p class="mut"><strong>Prancha:</strong> como o ângulo de Cobb é medido e como pés e joelhos são comparados na inspeção.</p>
   <h3>Desvios de coluna</h3>
   <p><span class="tag crit">Atenção crítica</span> A escoliose é medida pelo <strong>ângulo de Cobb</strong> no raio-X panorâmico de coluna em pé, descalço: traçam-se linhas nas vértebras mais inclinadas do topo e da base da curva e mede-se o ângulo entre elas. Abaixo de 10° nem se chama escoliose; mas editais militares costumam reprovar já acima de cerca de <strong>10–13°</strong>, mesmo sem dor. Hipercifose acima de aproximadamente 40–45° e lordose acentuada (limites em torno de 48–60°, conforme o método e o edital) seguem a mesma lógica: número fechado, pouca margem para argumentar sem contra-laudo forte.</p>
   <p>Atitude escoliótica por postura ou diferença de comprimento das pernas pode simular desvio no exame físico: é o raio-X panorâmico bem feito, com laudo medindo os ângulos, que separa postura de defeito estrutural. Peça sempre os valores numéricos no laudo — “escoliose leve” sem grau não defende ninguém.</p>
@@ -618,8 +624,7 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
 <section class="ch">
   <p class="kicker">Módulo 2 · Raio-X das reprovações</p>
   <h2>2.2 Oftalmologia</h2>
-  <figure><img src="capa-guia-exames-saude-concurso-publico.svg" alt="Infográfico com tabela de acuidade visual com e sem correção, teste de Ishihara com número 74 e cirurgia refrativa a laser antes e depois">
-  <figcaption><strong>Prancha:</strong> acuidade visual, senso cromático e cirurgia refrativa — os três pontos que mais decidem nos olhos.</figcaption></figure>
+  <p class="mut"><strong>Prancha:</strong> acuidade visual, senso cromático e cirurgia refrativa — os três pontos que mais decidem nos olhos.</p>
   <h3>Acuidade com e sem correção</h3>
   <p><span class="tag mit">Mitigável</span> Miopia, astigmatismo e hipermetropia reprovam pelos números: acuidade mínima <strong>sem</strong> correção em cada olho e acuidade mínima <strong>com</strong> correção, que variam por carreira. Óculos desatualizado reprova gente que enxerga bem: atualize a receita e leve os óculos no dia. Lente de contato costuma ser proibida na aferição sem correção — não tente “esquecer” a lente no olho.</p>
   <h3>Ceratocone e daltonismo</h3>
@@ -631,8 +636,7 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
 <section class="ch">
   <p class="kicker">Módulo 2 · Raio-X das reprovações</p>
   <h2>2.3 Exames laboratoriais — sangue e urina</h2>
-  <figure><img src="capa-guia-exames-saude-concurso-publico.svg" alt="Infográfico com tubos de sangue e pote de urina do EAS, creatina e halteres afetando fígado e rins, e calendário de pausa de 48 a 72 horas antes da coleta">
-  <figcaption><strong>Prancha:</strong> hemograma e EAS, o efeito do treino e dos suplementos, e a pausa antes da coleta.</figcaption></figure>
+  <p class="mut"><strong>Prancha:</strong> hemograma e EAS, o efeito do treino e dos suplementos, e a pausa antes da coleta.</p>
   <h3>Hemograma e anemias</h3>
   <p><span class="tag mit">Mitigável</span> Anemia, plaquetas alteradas e leucócitos fora da faixa pedem investigação e tratamento antes — ferro, B12, infecção, sangramento. Descoberta meses antes, a maioria se corrige; descoberta na entrega, vira inaptidão ou exigência de exame complementar sem tempo.</p>
   <h3>A pegadinha dos suplementos e do treino</h3>
@@ -897,7 +901,7 @@ Agradeço a atenção e fico à disposição para exames complementares que o(a)
   <ol>
     <li>BRASIL. Supremo Tribunal Federal. Recurso Extraordinário nº 898.450/SP, Tema 838 de repercussão geral, julgado em 17/08/2016 — editais não podem restringir candidatos com tatuagem, salvo conteúdo que viole valores constitucionais; requisitos de ingresso exigem lei formal. <a href="https://noticias.stf.jus.br/postsnoticias/proibicao-de-tatuagem-a-candidato-de-concurso-publico-e-inconstitucional-decide-stf/" target="_blank" rel="noopener">Notícia oficial do STF</a>.</li>
     <li>MARINHA DO BRASIL. Padrões Psicofísicos Admissionais (DGPM-406 e apêndices) — limites de escoliose (Cobb), hipercifose, lordose, genu valgo/varo e demais critérios osteomioarticulares. <a href="https://www.marinha.mil.br/com6dn/sites/www.marinha.mil.br.com6dn/files/03-%20ApIII%20-%20Padroes%20Psicofisicos%20-%20OFICIAIS.pdf" target="_blank" rel="noopener">Documento oficial</a>.</li>
-    <li>MARINHA DO BRASIL. Orientações para Inspeção de Saúde, Curso de Formação de Soldados Fuzileiros Navais — validades de 60 dias (toxicológico), 90 dias (laboratoriais) e 180 dias (raio-X de tórax e ECG); toxicológico de larga janela mínima de 90 dias em fâneros. <a href="https://www.inscricao.marinha.mil.br/marinhafn/Orientacoes IS.pdf?id_file=2040" target="_blank" rel="noopener">Orientações oficiais</a>.</li>
+    <li>MARINHA DO BRASIL. Orientações para Inspeção de Saúde, Curso de Formação de Soldados Fuzileiros Navais — validades de 60 dias (toxicológico), 90 dias (laboratoriais) e 180 dias (raio-X de tórax e ECG); toxicológico de larga janela mínima de 90 dias em fâneros. <a href="https://www.inscricao.marinha.mil.br/marinhafn/Orientacoes%20IS.pdf?id_file=2040" target="_blank" rel="noopener">Orientações oficiais</a>.</li>
     <li>CEV/UECE. Comunicados de Inspeção de Saúde, concursos PMCE e CBMCE — exames recentes de até 90 dias, toxicológico de larga janela, atestado de sanidade bucal com validade de 30 dias. <a href="https://www.cev.uece.br/wp-content/uploads/2026/10/comunicado2712026cev.pdf" target="_blank" rel="noopener">Comunicado oficial</a>.</li>
     <li>POLÍCIA MILITAR DE MINAS GERAIS. Editais de admissão e Resoluções Conjuntas de Saúde PMMG/CBMMG — avaliação oftalmológica completa, teste de Ishihara e cirurgia refrativa (LASIK/PRK) há pelo menos 6 meses, com refração estável, paquimetria e topografia. <a href="https://arquivos.qconcursos.com/regulamento/arquivo/16521/pm_mg_2019_soldado-edital.pdf" target="_blank" rel="noopener">Edital de referência</a>.</li>
     <li>BRASIL. Constituição Federal, art. 37, I e II — acesso a cargos públicos e requisitos previstos em lei.</li>
@@ -908,6 +912,12 @@ Agradeço a atenção e fico à disposição para exames complementares que o(a)
   <div class="note"><strong>Aviso importante:</strong> este guia é material educacional da Série Instrutor Almeida. Ele não substitui o edital do seu concurso, a avaliação individual do seu médico, nem a orientação de advogado em caso de recurso ou ação judicial. Nunca falsifique exame, oculte diagnóstico relevante ou suspenda medicação por conta própria.</div>
 </section>
 </div>
+<section class="ch audiobook-sec" id="audiobook" aria-label="Audiobook do guia">
+  <p class="kicker">🎧 Ouvir / Audiobook</p>
+  <h2>Audiobook — ouvir capítulo por capítulo</h2>
+  <p class="mut">Toque em um capítulo para ouvir. O player fica fixo embaixo da tela, com pausa, anterior/próximo e velocidade.</p>
+  <div id="audiobookList"></div>
+</section>
 </main>
 
 <footer>
@@ -915,12 +925,7 @@ Agradeço a atenção e fico à disposição para exames complementares que o(a)
 </footer>
 <script>
 (function(){
-  var splash=document.getElementById('splash');
-  document.getElementById('startBtn').addEventListener('click',function(){
-    splash.classList.add('gone');
-    setTimeout(function(){splash.style.display='none';},500);
-    window.scrollTo(0,0);
-  });
+  /* Abertura sem splash (auditoria 23/12/2026): título -> busca -> acesso rápido */
   var tabs=document.querySelectorAll('.tab');
   tabs.forEach(function(tab){
     tab.addEventListener('click',function(){
@@ -983,7 +988,7 @@ Agradeço a atenção e fico à disposição para exames complementares que o(a)
     if(!input||!box)return;
     function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
     var items=[];
-    document.querySelectorAll('main section.ch').forEach(function(sec){
+    document.querySelectorAll('main section.ch:not(.audiobook-sec)').forEach(function(sec){
       var h=sec.querySelector('h2,h3');
       var title=h?h.textContent.trim():'Trecho do guia';
       var panel=sec.closest('.panel')||sec;
@@ -1021,20 +1026,21 @@ Agradeço a atenção e fico à disposição para exames complementares que o(a)
   })();
 
   /* Audiobook: um áudio gravado por capítulo, em assets/audio/ */
-  var sections=Array.prototype.slice.call(document.querySelectorAll('section.ch'));
+  var sections=Array.prototype.slice.call(document.querySelectorAll('section.ch:not(.audiobook-sec)'));
+  var audiobookList=document.getElementById('audiobookList');
   var chapters=sections.map(function(sec,i){
     var h=sec.querySelector('h2');
     var title=h?h.textContent.trim():'Capítulo '+(i+1);
     var bar=document.createElement('div');bar.className='audiobar';
     var btn=document.createElement('button');btn.type='button';btn.className='audiobtn';
-    btn.textContent='▶ Ouvir este capítulo';
+    btn.textContent='▶ Capítulo '+(i+1)+' — '+title;
     btn.setAttribute('aria-label','Ouvir este capítulo: '+title);
     var status=document.createElement('span');status.className='audiostatus';status.setAttribute('aria-live','polite');
     var audio=document.createElement('audio');
     audio.preload='none';
     audio.src='assets/audio/cap'+(i+1<10?'0':'')+(i+1)+'.mp3';
     bar.appendChild(btn);bar.appendChild(status);bar.appendChild(audio);
-    if(h&&h.parentNode===sec){sec.insertBefore(bar,h.nextSibling);}else{sec.insertBefore(bar,sec.firstChild);}
+    if(audiobookList){audiobookList.appendChild(bar);}else if(h&&h.parentNode===sec){sec.insertBefore(bar,h.nextSibling);}else{sec.insertBefore(bar,sec.firstChild);}
     return {sec:sec,title:title,btn:btn,status:status,audio:audio};
   });
 
@@ -1062,7 +1068,7 @@ Agradeço a atenção e fico à disposição para exames complementares que o(a)
       var active=i===current,playing=active&&!ch.audio.paused&&!ch.audio.ended;
       ch.sec.classList.toggle('audio-playing',playing);
       ch.sec.classList.toggle('audio-paused',active&&ch.audio.paused&&ch.audio.currentTime>0&&!ch.audio.ended);
-      ch.btn.textContent=playing?'⏸ Pausar este capítulo':(active&&ch.audio.currentTime>0&&!ch.audio.ended?'▶ Continuar este capítulo':'▶ Ouvir este capítulo');
+      ch.btn.textContent=(playing?'⏸ Pausar':(active&&ch.audio.currentTime>0&&!ch.audio.ended?'▶ Continuar':'▶'))+' Capítulo '+(i+1)+' — '+ch.title;
     });
     if(current>=0){
       var a=chapters[current].audio;
