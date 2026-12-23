@@ -228,6 +228,28 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
   .audiobook-sec .audiobar{margin:10px 0}
   .audiobook-sec .audiobtn{text-align:left}
   .coverthumb{float:right;width:min(150px,34vw);height:auto;border-radius:14px;border:2px solid var(--gold);margin:0 0 10px 14px}
+  /* Plano de estudo 7/14 dias + simulado (23/12/2026) */
+  .plan-toggle{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .plan-toggle button{flex:1 1 180px;min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--mut);font-weight:900;font-size:1.05rem;padding:12px}
+  .plan-toggle button[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05;border-color:var(--gold)}
+  .plan-days{display:none}
+  .plan-days.on{display:block}
+  .day{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);color:var(--txt);border-radius:14px;padding:14px 16px;margin:8px 0}
+  .day .box{flex:none;width:30px;height:30px;border:3px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;margin-top:2px}
+  .day.done{border-color:var(--ok);opacity:.88}
+  .day.done .box{background:var(--ok);border-color:var(--ok);color:#fff}
+  .day .dt{font-weight:900;color:#fff}
+  .day .dd{color:var(--mut);font-size:.97rem}
+  .plan-progress,.sim-score{font-weight:900;color:var(--gold2);margin:10px 0}
+  .sim-bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+  .sim-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+  .quiz .tema{display:inline-block;border-radius:999px;padding:3px 11px;font-weight:900;font-size:.82rem;background:rgba(220,186,122,.14);color:var(--gold2);border:1px solid var(--gold);margin-bottom:8px}
+  .quiz .fb{color:var(--txt);font-weight:400;background:rgba(220,186,122,.09);border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:12px 14px;line-height:1.55}
+  .quiz .fb strong{color:var(--gold2)}
+  .quiz .opt:disabled{opacity:.92;cursor:default}
+  .sim-final{display:none;border:2px solid var(--ok);background:rgba(63,174,106,.10);border-radius:14px;padding:16px 18px;margin:16px 0}
+  .sim-final.show{display:block}
+  .sim-final h3{color:#8fe0ae}
 </style>
 </head>
 <body>
@@ -269,6 +291,8 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
     <a href="#especialistas">Qual médico procurar</a>
     <a href="#fases">Todas as fases</a>
     <a href="#entrevista">Entrevista com o médico</a>
+    <a href="#plano-estudo">📅 Plano de estudo 7/14 dias</a>
+    <a href="#simulado">✍️ Simulado interativo</a>
     <a href="#audiobook">🎧 Ouvir / Audiobook</a>
   </nav>
 </section>
@@ -724,34 +748,154 @@ textarea.modelo{width:100%;min-height:340px;background:var(--bg2);color:var(--tx
   <div class="note"><strong>Resumo do módulo:</strong> motivo por escrito, especialista certo, contra-laudo que responde ao edital, protocolo no prazo. Recurso é prova técnica com relógio correndo.</div>
 </section>
 
-<section class="ch quiz">
-  <p class="kicker">Treino rápido</p>
-  <h2>Confira se você entendeu</h2>
-  <div class="q"><p><strong>1. Você foi convocado hoje e a inspeção é em 15 dias. Qual é a primeira providência?</strong></p>
+<section class="ch no-audio" id="plano-estudo">
+  <p class="kicker">Plano de estudo do guia</p>
+  <h2>Plano de estudo: 7 ou 14 dias</h2>
+  <p>Escolha o ritmo e toque em cada dia para marcar como concluído. O plano organiza a <strong>leitura e a prática deste guia</strong> — ele <strong>não</strong> substitui a linha do tempo preventiva de exames (descoberta de 6 a 12 meses antes, conforme a carreira) nem o anexo do seu edital. Se a inspeção já está perto, priorize a aba Operacional e o checklist de 48 horas, e use o plano de 7 dias só para revisar.</p>
+  <div class="note"><strong>Como estudar cada dia:</strong> leia ou ouça o capítulo no audiobook, faça a ação prática indicada e só então marque o dia. Errar no simulado não é fracasso: é o mapa do capítulo que você precisa reler.</div>
+  <div class="plan-toggle" role="group" aria-label="Escolher plano de 7 ou 14 dias">
+    <button type="button" data-plan="7" aria-pressed="true">Plano intensivo · 7 dias</button>
+    <button type="button" data-plan="14" aria-pressed="false">Plano completo · 14 dias</button>
+  </div>
+  <p class="plan-progress" id="planProgress" aria-live="polite"></p>
+
+  <div class="plan-days on" data-plan-days="7">
+    <button class="day" type="button" data-day="7-1" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 1 — Mentalidade preventiva e onde achar os exames</span><br><span class="dd">Módulo 1 (1.1 a 1.4) + “Onde achar quais exames serão cobrados”. <strong>Ação:</strong> baixe o edital atual ou os dois últimos do mesmo órgão/cargo e monte sua lista com fonte confirmado/provável.</span></span></button>
+    <button class="day" type="button" data-day="7-2" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 2 — Prazos, validades e qual médico procurar</span><br><span class="dd">Linha do tempo, validade dos exames, 1.5 a 1.8. <strong>Ação:</strong> conte de trás para frente a partir da inspeção provável e agende primeiro clínico, dentista e oftalmologista.</span></span></button>
+    <button class="day" type="button" data-day="7-3" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 3 — Ortopedia/coluna e oftalmologia</span><br><span class="dd">Módulos 2.1 e 2.2 + situações de escoliose e óculos. <strong>Ação:</strong> anote se você precisa de raio-X panorâmico com Cobb medido, acuidade sem/com correção e Ishihara.</span></span></button>
+    <button class="day" type="button" data-day="7-4" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 4 — Laboratório e cardiologia</span><br><span class="dd">Módulos 2.3 e 2.4 + situações de creatina/treino e pressão. <strong>Ação:</strong> planeje a pausa de 48–72 h antes da coleta e como provar jaleco branco, se for o seu caso.</span></span></button>
+    <button class="day" type="button" data-day="7-5" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 5 — Otorrino, dentes, IMC/varizes/hérnia, saúde mental e toxicológico</span><br><span class="dd">Módulos 2.5 e 2.6. <strong>Ação:</strong> liste tratamento odontológico, medicação contínua com receita/laudo e a janela mínima de 90 dias do toxicológico.</span></span></button>
+    <button class="day" type="button" data-day="7-6" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 6 — Fases, entrevista, psicotécnico e laudo perfeito</span><br><span class="dd">Todas as fases, entrevista com o médico, 1.9, 1.10 e Módulo 3. <strong>Ação:</strong> treine em voz alta fato + data + tratamento + estado atual + documento, com a pasta na mão.</span></span></button>
+    <button class="day" type="button" data-day="7-7" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 7 — Inapto/recurso, checklist e simulado completo</span><br><span class="dd">Módulo 4 + “Fui considerado inapto” + checklist de 48 horas. <strong>Ação:</strong> faça o simulado inteiro abaixo, releia os temas que errar e confira sua pasta item a item.</span></span></button>
+  </div>
+
+  <div class="plan-days" data-plan-days="14">
+    <button class="day" type="button" data-day="14-1" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 1 — Regra de ouro e mentalidade preventiva</span><br><span class="dd">Aba Operacional (início) e Módulo 1, abertura e 1.3. <strong>Ação:</strong> escreva sua data provável de inspeção e quanto tempo real você tem.</span></span></button>
+    <button class="day" type="button" data-day="14-2" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 2 — Onde estão os exames cobrados</span><br><span class="dd">1.1 + “Onde achar”. <strong>Ação:</strong> localize o anexo de saúde, retificações e a norma citada; sem edital atual, baixe os dois últimos do mesmo órgão/cargo.</span></span></button>
+    <button class="day" type="button" data-day="14-3" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 3 — Sua lista em duas camadas</span><br><span class="dd">1.2 e 1.4. <strong>Ação:</strong> monte a lista descoberta × entrega, com validade, quem assina e status de cada exame.</span></span></button>
+    <button class="day" type="button" data-day="14-4" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 4 — Quando começar e validade de cada exame</span><br><span class="dd">1.5, 1.6, linha do tempo e tabela de validades. <strong>Ação:</strong> marque no calendário descoberta, tratamento, coleta de 90/60/30 dias e checklist de 48 horas.</span></span></button>
+    <button class="day" type="button" data-day="14-5" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 5 — Carreiras e qual especialista mede o quê</span><br><span class="dd">1.7, 1.8 e “Qual médico procurar”. <strong>Ação:</strong> defina sua ordem de agendamento: clínico maestro, dentista, oftalmo, ortopedista e demais conforme histórico.</span></span></button>
+    <button class="day" type="button" data-day="14-6" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 6 — Ortopedia e coluna</span><br><span class="dd">Módulo 2.1. <strong>Ação:</strong> confira Cobb, cifose/lordose, pés e joelhos; peça valores numéricos no laudo, não só “leve”.</span></span></button>
+    <button class="day" type="button" data-day="14-7" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 7 — Oftalmologia + revisão da semana</span><br><span class="dd">Módulo 2.2 e 1.9. <strong>Ação:</strong> acuidade sem/com correção, Ishihara, ceratocone e prazo da cirurgia refrativa; depois responda às questões 1 a 10 do simulado.</span></span></button>
+    <button class="day" type="button" data-day="14-8" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 8 — Sangue, urina, treino e suplementos</span><br><span class="dd">Módulo 2.3. <strong>Ação:</strong> monte seu protocolo de pausa antes da coleta e o que repetir se algo vier alterado.</span></span></button>
+    <button class="day" type="button" data-day="14-9" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 9 — Cardiologia e jaleco branco</span><br><span class="dd">Módulo 2.4. <strong>Ação:</strong> se a pressão sobe na aferição, planeje medidas seriadas ou MAPA com laudo.</span></span></button>
+    <button class="day" type="button" data-day="14-10" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 10 — Audição, dentes e geral</span><br><span class="dd">Módulo 2.5. <strong>Ação:</strong> trate cera/infecção e dentes cedo; deixe só o atestado bucal de validade curta para perto da entrega.</span></span></button>
+    <button class="day" type="button" data-day="14-11" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 11 — Saúde mental, medicação e toxicológico</span><br><span class="dd">Módulo 2.6. <strong>Ação:</strong> receita e laudo de estabilidade na pasta; nada de suspender medicação nem raspar a cabeça antes da coleta.</span></span></button>
+    <button class="day" type="button" data-day="14-12" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 12 — Fases, entrevista e psicotécnico</span><br><span class="dd">Todas as fases, entrevista e 1.10. <strong>Ação:</strong> simule as perguntas em voz alta, curto e com documento, sem mentir nem especular.</span></span></button>
+    <button class="day" type="button" data-day="14-13" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 13 — Burocracia, laudo perfeito e recurso</span><br><span class="dd">Módulos 3 e 4 + checklist de 48 horas. <strong>Ação:</strong> confira nome, data, validade, conclusão, assinatura, CRM/RQE e o prazo de recurso do seu edital.</span></span></button>
+    <button class="day" type="button" data-day="14-14" aria-pressed="false"><span class="box"></span><span><span class="dt">Dia 14 — Simulado completo e fechamento</span><br><span class="dd"><strong>Ação:</strong> refaça o simulado inteiro, releia só os temas errados e termine com a pasta conferida item a item contra o anexo.</span></span></button>
+  </div>
+</section>
+
+<section class="ch quiz" id="simulado">
+  <p class="kicker">Treino rápido · simulado interativo</p>
+  <h2>Confira se você entendeu — simulado com respostas comentadas</h2>
+  <p>São <strong>20 questões tiradas do próprio conteúdo deste guia</strong>. Toque numa alternativa: a resposta certa e o comentário aparecem na hora, e a primeira resposta é a que conta no placar. Prazos e limites citados são os que o guia apresenta como mais frequentes — <strong>o seu edital manda</strong>, confira sempre o anexo de saúde.</p>
+  <p class="sim-score" id="simScore" aria-live="polite">0 de 20 respondidas · 0 acertos</p>
+  <div class="sim-bar" aria-hidden="true"><i id="simBar"></i></div>
+  <div class="sim-final" id="simFinal" aria-live="polite"></div>
+  <p><button class="btn ghost small" type="button" id="simRestart">↺ Recomeçar o simulado</button></p>
+  <div class="q" data-tema="Convocação e prazos"><span class="tema">Convocação e prazos</span><p><strong>1. Você foi convocado hoje e a inspeção é em 15 dias. Qual é a primeira providência?</strong></p>
     <button class="opt" type="button" data-ok="0">Treinar pesado para chegar bem ao TAF</button>
     <button class="opt" type="button" data-ok="1">Transformar o anexo do edital em lista e agendar tudo, começando pelo que demora a sair</button>
     <button class="opt" type="button" data-ok="0">Cortar o cabelo bem curto para o toxicológico</button>
-    <p class="fb">Isso: lista do edital na mão e agendamento imediato, priorizando toxicológico e laudos de especialista.</p></div>
-  <div class="q"><p><strong>2. Creatinina e TGO vieram altos após semana de treino pesado e creatina. O que fazer?</strong></p>
+    <p class="fb"><strong>Resposta certa:</strong> transformar o anexo em lista e agendar tudo, começando pelo que demora a sair. <strong>Comentário:</strong> com cerca de 15 dias, agenda e resultado viram o gargalo; treino pesado ainda altera a coleta. <strong>Reveja:</strong> “Minha situação” e a linha do tempo preventiva.</p></div>
+  <div class="q" data-tema="Laboratório, treino e suplementos"><span class="tema">Laboratório, treino e suplementos</span><p><strong>2. Creatinina e TGO vieram altos após semana de treino pesado e creatina. O que fazer?</strong></p>
     <button class="opt" type="button" data-ok="0">Entregar assim mesmo e torcer</button>
     <button class="opt" type="button" data-ok="0">Tomar diurético para “limpar” o exame</button>
     <button class="opt" type="button" data-ok="1">Pausar treino intenso 48–72 h, suspender suplementos com orientação e repetir a coleta</button>
-    <p class="fb">Correto: pausa, repetição e série de resultados com laudo explicativo.</p></div>
-  <div class="q"><p><strong>3. O edital pede ECG com laudo. Você tem só o traçado impresso. Serve?</strong></p>
+    <p class="fb"><strong>Resposta certa:</strong> pausar o treino intenso por 48–72 h, suspender suplementos com orientação e repetir. <strong>Comentário:</strong> esforço eleva TGO/TGP e CK e a creatina eleva a creatinina sem significar lesão renal; a série normalizando convence mais que número isolado. <strong>Reveja:</strong> Módulo 2.3.</p></div>
+  <div class="q" data-tema="Laudo e burocracia"><span class="tema">Laudo e burocracia</span><p><strong>3. O edital pede ECG com laudo. Você tem só o traçado impresso. Serve?</strong></p>
     <button class="opt" type="button" data-ok="0">Serve, o traçado fala por si</button>
     <button class="opt" type="button" data-ok="1">Não: falta o parecer escrito e assinado do médico</button>
     <button class="opt" type="button" data-ok="0">Serve se estiver legível</button>
-    <p class="fb">Exame não é laudo conclusivo. Sem parecer assinado, o item pode ser dado como não entregue.</p></div>
-  <div class="q"><p><strong>4. Resultado: “inapto”, sem motivo. Primeiro passo do recurso?</strong></p>
+    <p class="fb"><strong>Resposta certa:</strong> não serve sem o parecer escrito e assinado. <strong>Comentário:</strong> exame não é laudo conclusivo; sem conclusão assinada, o item pode ser dado como não entregue. <strong>Reveja:</strong> Módulo 3, itens 3.1 e 3.2.</p></div>
+  <div class="q" data-tema="Inapto e recurso"><span class="tema">Inapto e recurso</span><p><strong>4. Resultado: “inapto”, sem motivo. Primeiro passo do recurso?</strong></p>
     <button class="opt" type="button" data-ok="1">Exigir cópia integral do parecer da junta, com item do edital e justificativa clínica</button>
     <button class="opt" type="button" data-ok="0">Recorrer dizendo apenas que está saudável</button>
     <button class="opt" type="button" data-ok="0">Esperar a próxima convocação</button>
-    <p class="fb">Sem motivo fundamentado não há recurso técnico — e o prazo, em geral de 2 a 3 dias úteis, já está correndo.</p></div>
-  <div class="q"><p><strong>5. O edital do seu concurso ainda não saiu. Como saber quais exames preparar e quando começar?</strong></p>
+    <p class="fb"><strong>Resposta certa:</strong> exigir cópia integral do parecer da junta, com item do edital e justificativa clínica. <strong>Comentário:</strong> sem motivo fundamentado não há recurso técnico — e o prazo, em geral de 2 a 3 dias úteis, já está correndo. <strong>Reveja:</strong> Módulo 4.</p></div>
+  <div class="q" data-tema="Antes do edital"><span class="tema">Antes do edital</span><p><strong>5. O edital do seu concurso ainda não saiu. Como saber quais exames preparar e quando começar?</strong></p>
     <button class="opt" type="button" data-ok="0">Esperar a convocação: a banca dá tempo de sobra</button>
     <button class="opt" type="button" data-ok="1">Baixar os dois últimos editais do mesmo órgão/cargo, montar a lista provável e começar a descoberta de 6 a 12 meses antes da inspeção</button>
     <button class="opt" type="button" data-ok="0">Fazer todos os exames de entrega agora, mesmo vencendo antes da inspeção</button>
-    <p class="fb">Isso: edital anterior é mapa de preparação; descoberta cedo para tratar, coleta de entrega dentro da validade.</p></div>
+    <p class="fb"><strong>Resposta certa:</strong> usar os dois últimos editais do mesmo órgão/cargo como mapa e começar a descoberta de 6 a 12 meses antes. <strong>Comentário:</strong> edital anterior é preparação, não garantia; descoberta cedo para tratar, coleta de entrega dentro da validade. <strong>Reveja:</strong> Módulo 1, itens 1.1 a 1.6.</p></div>
+
+  <div class="q" data-tema="Onde achar os exames"><span class="tema">Onde achar os exames</span><p><strong>6. No edital, onde costumam estar a lista de exames, os critérios que reprovam e as validades?</strong></p>
+    <button class="opt" type="button" data-ok="0">No resumo e no cronograma, na primeira página</button>
+    <button class="opt" type="button" data-ok="1">Num anexo específico da inspeção/avaliação de saúde, no fim do PDF</button>
+    <button class="opt" type="button" data-ok="0">Só no resumo de cursinho ou de rede social</button>
+    <p class="fb"><strong>Resposta certa:</strong> no anexo da inspeção de saúde. <strong>Comentário:</strong> baixe o PDF completo da banca e busque por inspeção de saúde, junta médica, anexo, toxicológico, validade e recurso — e acompanhe as retificações. <strong>Reveja:</strong> 1.1 e “Onde achar quais exames serão cobrados”.</p></div>
+  <div class="q" data-tema="Descoberta × entrega"><span class="tema">Descoberta × entrega</span><p><strong>7. Qual é a lógica das duas camadas de exames?</strong></p>
+    <button class="opt" type="button" data-ok="1">Descoberta cedo, para achar e tratar; entrega repetindo só a coleta dentro da validade</button>
+    <button class="opt" type="button" data-ok="0">Fazer tudo uma vez só, meses antes, e entregar vencido mesmo</button>
+    <button class="opt" type="button" data-ok="0">Deixar descoberta e entrega para depois da convocação</button>
+    <p class="fb"><strong>Resposta certa:</strong> descoberta cedo e entrega dentro da validade. <strong>Comentário:</strong> exame feito cedo demais vence; feito tarde demais não trata. A camada de descoberta compra tempo de corrigir e repetir com resultado bom. <strong>Reveja:</strong> 1.2 e 1.6.</p></div>
+  <div class="q" data-tema="Qual médico procurar"><span class="tema">Qual médico procurar</span><p><strong>8. O clínico geral resolve tudo sozinho?</strong></p>
+    <button class="opt" type="button" data-ok="0">Sim: ele mede ângulo de Cobb, acuidade oficial e audiometria</button>
+    <button class="opt" type="button" data-ok="0">Não: o certo é pular o clínico e ir direto a todos os especialistas</button>
+    <button class="opt" type="button" data-ok="1">Ele é o maestro e o primeiro passo, mas não substitui especialista quando há número-limite ou laudo com RQE</button>
+    <p class="fb"><strong>Resposta certa:</strong> clínico primeiro, especialista quando há número ou laudo especializado. <strong>Comentário:</strong> cada número tem um dono: Cobb é do ortopedista, acuidade/Ishihara do oftalmologista, audiometria é exame de cabine. <strong>Reveja:</strong> “Qual médico procurar” e 1.8.</p></div>
+  <div class="q" data-tema="Ortopedia e coluna"><span class="tema">Ortopedia e coluna</span><p><strong>9. Sobre escoliose, o que defende o candidato diante da junta?</strong></p>
+    <button class="opt" type="button" data-ok="0">Dizer que não sente dor nas costas</button>
+    <button class="opt" type="button" data-ok="1">Raio-X panorâmico em pé, descalço, com o ângulo de Cobb medido em graus no laudo</button>
+    <button class="opt" type="button" data-ok="0">Um laudo dizendo apenas “escoliose leve”, sem grau</button>
+    <p class="fb"><strong>Resposta certa:</strong> panorâmico em pé com Cobb medido. <strong>Comentário:</strong> segundo o guia, editais militares costumam reprovar já acima de cerca de 10–13°, mesmo sem dor; “leve” sem número não defende ninguém. <strong>Reveja:</strong> Módulo 2.1.</p></div>
+  <div class="q" data-tema="Oftalmologia e Ishihara"><span class="tema">Oftalmologia e Ishihara</span><p><strong>10. Dá para “treinar” o teste de Ishihara decorando os números das pranchas?</strong></p>
+    <button class="opt" type="button" data-ok="0">Sim, é a preparação recomendada</button>
+    <button class="opt" type="button" data-ok="1">Não: decorar é fraude detectável; o certo é descobrir cedo com o oftalmologista e conferir o que o edital aceita</button>
+    <button class="opt" type="button" data-ok="0">Sim, desde que ninguém perceba</button>
+    <p class="fb"><strong>Resposta certa:</strong> não se decora Ishihara. <strong>Comentário:</strong> a ordem das pranchas muda, há pranchas de controle e testes complementares. A defesa honesta é laudo oftalmológico completo e escolha da carreira com os olhos abertos. <strong>Reveja:</strong> 1.9 e Módulo 2.2.</p></div>
+  <div class="q" data-tema="Cirurgia refrativa"><span class="tema">Cirurgia refrativa</span><p><strong>11. Quem pensa em LASIK/PRK para passar na acuidade sem correção deve contar quanto tempo?</strong></p>
+    <button class="opt" type="button" data-ok="0">Operar na semana da inspeção, com a visão “fresca”</button>
+    <button class="opt" type="button" data-ok="0">Não importa o prazo, só enxergar bem no dia</button>
+    <button class="opt" type="button" data-ok="1">Em geral pelo menos 6 meses até a inspeção, com refração estável e exames pós-operatórios</button>
+    <p class="fb"><strong>Resposta certa:</strong> pelo menos 6 meses, conforme os editais frequentes citados no guia. <strong>Comentário:</strong> quem opera colado na inspeção pode reprovar pelo prazo, não pela visão; confira se a carreira aceita a técnica pretendida. <strong>Reveja:</strong> Módulo 2.2.</p></div>
+  <div class="q" data-tema="Cardiologia e pressão"><span class="tema">Cardiologia e pressão</span><p><strong>12. Sua pressão só sobe na hora de medir (jaleco branco). Qual é a defesa preparada?</strong></p>
+    <button class="opt" type="button" data-ok="1">Descanso antes da aferição, repetição e, preventivamente, medidas seriadas em casa ou MAPA com laudo</button>
+    <button class="opt" type="button" data-ok="0">Tomar remédio de outra pessoa antes da junta</button>
+    <button class="opt" type="button" data-ok="0">Café e pré-treino para “acordar” antes de medir</button>
+    <p class="fb"><strong>Resposta certa:</strong> descanso, repetição e prova fora do consultório. <strong>Comentário:</strong> chegue cedo, bexiga vazia, sem café/cigarro/pré-treino; MAPA ou série domiciliar mostra a pressão real. Hipertensão verdadeira se trata e se prova controlada. <strong>Reveja:</strong> Módulo 2.4.</p></div>
+  <div class="q" data-tema="Saúde mental e medicação"><span class="tema">Saúde mental e medicação</span><p><strong>13. Você usa ansiolítico, antidepressivo ou estimulante prescrito. O que fazer?</strong></p>
+    <button class="opt" type="button" data-ok="0">Suspender por conta própria para “limpar” o exame</button>
+    <button class="opt" type="button" data-ok="1">Declarar, com receita atual e laudo de estabilidade e aptidão do psiquiatra</button>
+    <button class="opt" type="button" data-ok="0">Esconder: o toxicológico não percebe estimulante</button>
+    <p class="fb"><strong>Resposta certa:</strong> declarar com receita e laudo. <strong>Comentário:</strong> estimulantes podem reagir no toxicológico e a documentação prova uso terapêutico; suspender por conta própria desestabiliza e não apaga a janela do exame. <strong>Reveja:</strong> Módulo 2.6.</p></div>
+  <div class="q" data-tema="Toxicológico"><span class="tema">Toxicológico</span><p><strong>14. Sobre o toxicológico de larga janela, qual cuidado está certo?</strong></p>
+    <button class="opt" type="button" data-ok="0">Raspar a cabeça e depilar tudo antes da coleta</button>
+    <button class="opt" type="button" data-ok="0">Ele olha só a última semana, então basta se cuidar na véspera</button>
+    <button class="opt" type="button" data-ok="1">A janela cobre no mínimo 90 dias para trás; preserve cabelo/pelo e declare medicamentos com receita</button>
+    <p class="fb"><strong>Resposta certa:</strong> janela mínima de 90 dias, com material preservado e medicação declarada. <strong>Comentário:</strong> sem material, o exame pode ser inviabilizado ou interpretado contra você; suplemento sem procedência também já derrubou candidato. <strong>Reveja:</strong> Módulo 2.6.</p></div>
+  <div class="q" data-tema="Odontologia"><span class="tema">Odontologia</span><p><strong>15. Cárie ativa e dente faltando: qual é o cronograma certo?</strong></p>
+    <button class="opt" type="button" data-ok="1">Tratar e reabilitar cedo; deixar só o atestado de sanidade bucal, de validade curta, para perto da entrega</button>
+    <button class="opt" type="button" data-ok="0">Deixar tratamento e atestado para a semana da entrega</button>
+    <button class="opt" type="button" data-ok="0">Pedir o atestado meses antes e tratar depois</button>
+    <p class="fb"><strong>Resposta certa:</strong> tratamento cedo, atestado perto da entrega. <strong>Comentário:</strong> canal, prótese e implante levam semanas a meses; o atestado bucal frequentemente vale 30 dias. <strong>Reveja:</strong> Módulo 2.5 e a tabela de validades.</p></div>
+  <div class="q" data-tema="Entrevista médica"><span class="tema">Entrevista médica</span><p><strong>16. Qual formato de resposta aprova na entrevista com o médico?</strong></p>
+    <button class="opt" type="button" data-ok="0">“Nunca tive nada”, mesmo tendo cirurgia e medicação</button>
+    <button class="opt" type="button" data-ok="1">Fato + data + tratamento + estado atual + documento na pasta</button>
+    <button class="opt" type="button" data-ok="0">Contar tudo da vida, com palpites de diagnóstico sem exame</button>
+    <p class="fb"><strong>Resposta certa:</strong> fato, data, tratamento, estado atual e documento. <strong>Comentário:</strong> não mentir, não omitir fato relevante ou perguntado e não voluntariar especulação; histórico tratado e documentado aprova mais que fato descoberto pela junta. <strong>Reveja:</strong> entrevista e 1.10.</p></div>
+  <div class="q" data-tema="Psicotécnico"><span class="tema">Psicotécnico</span><p><strong>17. Como se preparar para a avaliação psicológica/psicotécnica?</strong></p>
+    <button class="opt" type="button" data-ok="1">Dormir bem, ler as instruções até o fim e responder com constância e verdade</button>
+    <button class="opt" type="button" data-ok="0">Decorar um gabarito de personalidade “ideal”</button>
+    <button class="opt" type="button" data-ok="0">Levar laudo do seu terapeuta para o psicólogo da banca aprovar</button>
+    <p class="fb"><strong>Resposta certa:</strong> descanso, atenção às instruções e constância. <strong>Comentário:</strong> o psicólogo da banca mede perfil para o cargo, não é seu terapeuta; resposta forçada e contraditória é justamente o que o teste detecta. <strong>Reveja:</strong> 1.9 e “Todas as fases”.</p></div>
+  <div class="q" data-tema="Laudo perfeito"><span class="tema">Laudo perfeito</span><p><strong>18. O que não pode faltar no laudo que você entrega?</strong></p>
+    <button class="opt" type="button" data-ok="0">Só a imagem ou o gráfico, se estiver legível</button>
+    <button class="opt" type="button" data-ok="1">Nome idêntico ao documento, data dentro da validade, valores, conclusão escrita, assinatura, CRM e RQE quando especialista</button>
+    <button class="opt" type="button" data-ok="0">Um formulário parecido com o do edital, mesmo não sendo o dele</button>
+    <p class="fb"><strong>Resposta certa:</strong> identificação, data, valores, conclusão e assinatura completa. <strong>Comentário:</strong> a junta lê papel: papel errado com exame certo vira inapto. Formulário do edital se usa o dele, não um parecido. <strong>Reveja:</strong> Módulo 3.</p></div>
+  <div class="q" data-tema="Contra-laudo e recurso"><span class="tema">Contra-laudo e recurso</span><p><strong>19. No recurso, o contra-laudo forte precisa declarar o quê, além do diagnóstico?</strong></p>
+    <button class="opt" type="button" data-ok="0">Que você “se sente bem” e quer muito o cargo</button>
+    <button class="opt" type="button" data-ok="1">Estabilidade, ausência de limitação funcional e aptidão explícita para as atribuições do cargo, respondendo ao item do edital</button>
+    <button class="opt" type="button" data-ok="0">Apenas que o médico da junta “errou”, sem exame novo</button>
+    <p class="fb"><strong>Resposta certa:</strong> estabilidade, função preservada e aptidão para as atribuições, ponto a ponto. <strong>Comentário:</strong> recurso é prova técnica com relógio correndo: especialista certo, valores medidos, CID correto e protocolo no prazo. <strong>Reveja:</strong> Módulo 4.</p></div>
+  <div class="q" data-tema="Validades"><span class="tema">Validades</span><p><strong>20. Pelas validades mais comuns citadas no guia, qual par está certo?</strong></p>
+    <button class="opt" type="button" data-ok="0">Sangue/urina até 30 dias; atestado bucal até 180 dias</button>
+    <button class="opt" type="button" data-ok="1">Sangue/urina até 90 dias; atestado de sanidade bucal frequentemente 30 dias</button>
+    <button class="opt" type="button" data-ok="0">Todos os exames valem 1 ano</button>
+    <p class="fb"><strong>Resposta certa:</strong> sangue/urina até 90 dias e bucal frequentemente 30 dias, nas validades mais comuns do guia. <strong>Comentário:</strong> trabalhe de trás para frente a partir da entrega — e confirme cada prazo no anexo do seu edital, porque ele manda. <strong>Reveja:</strong> “Quanto tempo cada exame costuma valer”.</p></div>
 </section>
 </div>
 
@@ -945,15 +1089,115 @@ Agradeço a atenção e fico à disposição para exames complementares que o(a)
       b.querySelector('.box').textContent=b.classList.contains('have')?'✓':'';
     });
   });
-  document.querySelectorAll('.quiz .q').forEach(function(q){
-    q.querySelectorAll('.opt').forEach(function(opt){
-      opt.addEventListener('click',function(){
-        q.querySelectorAll('.opt').forEach(function(o){o.classList.remove('right','wrong');});
-        opt.classList.add(opt.getAttribute('data-ok')==='1'?'right':'wrong');
-        q.querySelector('.fb').classList.add('show');
-      });
+  /* Âncoras do acesso rápido trocam de aba quando o destino está em outra aba */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href').slice(1),target=document.getElementById(id);
+      if(!target)return;
+      e.preventDefault();
+      var panel=target.closest('.panel');
+      if(panel){
+        var tabName=panel.id.replace('panel-','');
+        tabs.forEach(function(t){t.setAttribute('aria-selected',t.getAttribute('data-tab')===tabName?'true':'false');});
+        document.querySelectorAll('.panel').forEach(function(pn){pn.classList.toggle('on',pn===panel);});
+      }
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      try{history.replaceState(null,'','#'+id);}catch(err){}
     });
   });
+
+  /* Plano de estudo 7/14 dias: alternar ritmo e marcar dias (salvo neste aparelho) */
+  (function(){
+    var toggleBtns=document.querySelectorAll('[data-plan]'),groups=document.querySelectorAll('[data-plan-days]'),
+        progress=document.getElementById('planProgress'),days=document.querySelectorAll('.day'),current='7';
+    if(!toggleBtns.length)return;
+    var saved={};
+    try{saved=JSON.parse(localStorage.getItem('guia-exames-plano-v1')||'{}');}catch(e){saved={};}
+    function paint(){
+      days.forEach(function(d){
+        var done=!!saved[d.getAttribute('data-day')];
+        d.classList.toggle('done',done);
+        d.setAttribute('aria-pressed',done?'true':'false');
+        d.querySelector('.box').textContent=done?'✓':'';
+      });
+      var total=0,doneCount=0;
+      days.forEach(function(d){
+        if(d.getAttribute('data-day').indexOf(current+'-')===0){total++;if(saved[d.getAttribute('data-day')])doneCount++;}
+      });
+      if(progress)progress.textContent='Plano de '+current+' dias: '+doneCount+' de '+total+' dias concluídos'+(doneCount===total&&total?' — plano fechado. Faça o simulado e confira a pasta.':'');
+    }
+    toggleBtns.forEach(function(b){
+      b.addEventListener('click',function(){
+        current=b.getAttribute('data-plan');
+        toggleBtns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        groups.forEach(function(g){g.classList.toggle('on',g.getAttribute('data-plan-days')===current);});
+        paint();
+      });
+    });
+    days.forEach(function(d){
+      d.addEventListener('click',function(){
+        var k=d.getAttribute('data-day');
+        if(saved[k])delete saved[k];else saved[k]=1;
+        try{localStorage.setItem('guia-exames-plano-v1',JSON.stringify(saved));}catch(e){}
+        paint();
+      });
+    });
+    paint();
+  })();
+
+  /* Simulado interativo: primeira resposta conta, comentário na hora, placar e revisão */
+  (function(){
+    var questions=Array.prototype.slice.call(document.querySelectorAll('.quiz .q'));
+    var scoreEl=document.getElementById('simScore'),bar=document.getElementById('simBar'),
+        finalEl=document.getElementById('simFinal'),restart=document.getElementById('simRestart');
+    if(!questions.length)return;
+    var answered=0,correct=0,missed=[];
+    function paint(){
+      if(scoreEl)scoreEl.textContent=answered+' de '+questions.length+' respondidas · '+correct+' '+(correct===1?'acerto':'acertos');
+      if(bar)bar.style.width=(questions.length?answered/questions.length*100:0)+'%';
+      if(finalEl&&answered===questions.length){
+        var pct=Math.round(correct/questions.length*100),msg;
+        if(pct>=90)msg='Domínio forte do guia. Mantenha a pasta conferida contra o anexo do seu edital.';
+        else if(pct>=70)msg='Boa base. Releia os temas abaixo e refaça o simulado até fechar as brechas.';
+        else if(pct>=50)msg='Você já conhece o caminho, mas ainda há brechas importantes. Volte aos temas abaixo no plano de 14 dias.';
+        else msg='Comece pelo plano de 14 dias, sem pressa: descoberta cedo é o exame que mais aprova.';
+        finalEl.innerHTML='<h3>Resultado: '+correct+' de '+questions.length+' ('+pct+'%)</h3><p>'+msg+'</p>'+
+          (missed.length?'<p><strong>Temas para rever:</strong> '+missed.join(' · ')+'.</p>':'<p><strong>Nenhum tema pendente neste simulado.</strong></p>')+
+          '<p class="mut">Simulado de estudo do próprio guia — não é prova de banca, não prevê resultado na junta e não substitui o edital.</p>';
+        finalEl.classList.add('show');
+      }
+    }
+    questions.forEach(function(q){
+      q.querySelectorAll('.opt').forEach(function(opt){
+        opt.addEventListener('click',function(){
+          if(q.getAttribute('data-answered'))return;
+          q.setAttribute('data-answered','1');
+          var ok=opt.getAttribute('data-ok')==='1';
+          answered++;if(ok)correct++;else missed.push(q.getAttribute('data-tema')||'tema do guia');
+          q.querySelectorAll('.opt').forEach(function(o){
+            o.disabled=true;
+            if(o.getAttribute('data-ok')==='1')o.classList.add('right');
+          });
+          if(!ok)opt.classList.add('wrong');
+          q.querySelector('.fb').classList.add('show');
+          paint();
+        });
+      });
+    });
+    if(restart)restart.addEventListener('click',function(){
+      answered=0;correct=0;missed=[];
+      questions.forEach(function(q){
+        q.removeAttribute('data-answered');
+        q.querySelectorAll('.opt').forEach(function(o){o.disabled=false;o.classList.remove('right','wrong');});
+        q.querySelector('.fb').classList.remove('show');
+      });
+      if(finalEl){finalEl.classList.remove('show');finalEl.innerHTML='';}
+      paint();
+      var sim=document.getElementById('simulado');
+      if(sim)sim.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    paint();
+  })();
   function feedback(btn,msg){
     var sec=btn.closest('section'),el=sec?sec.querySelector('.copyok'):null;
     if(el)el.textContent=msg;
@@ -1026,7 +1270,7 @@ Agradeço a atenção e fico à disposição para exames complementares que o(a)
   })();
 
   /* Audiobook: um áudio gravado por capítulo, em assets/audio/ */
-  var sections=Array.prototype.slice.call(document.querySelectorAll('section.ch:not(.audiobook-sec)'));
+  var sections=Array.prototype.slice.call(document.querySelectorAll('section.ch:not(.audiobook-sec):not(.no-audio)'));
   var audiobookList=document.getElementById('audiobookList');
   var chapters=sections.map(function(sec,i){
     var h=sec.querySelector('h2');
